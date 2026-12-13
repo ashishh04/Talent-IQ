@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeEditorTabs">
+    <option name="activeSessionId" value="ec441923-66d9-469e-88cb-9c6afe9ac86e" />
+    <option name="openSessionIds">
+      <list>
+        <option value="9c77fac3-4754-4cb3-a32d-9a1e0e7ad665" />
+        <option value="0318b3e6-0c6e-44f7-80db-f8af7ba3a018" />
+        <option value="a3c16eca-ad98-4b22-a222-09d46308091e" />
+        <option value="ec441923-66d9-469e-88cb-9c6afe9ac86e" />
+      </list>
+    </option>
+    <option name="sessionPaths">
+      <map>
+        <entry key="0318b3e6-0c6e-44f7-80db-f8af7ba3a018" value="/sessions/c176c999-15e2-4bfe-9f52-1525421515f4" />
+        <entry key="9c77fac3-4754-4cb3-a32d-9a1e0e7ad665" value="/sessions/97117be0-7dea-4b61-908d-e2f629d4fd53" />
+        <entry key="a3c16eca-ad98-4b22-a222-09d46308091e" value="/sessions/48a51676-5a95-41f1-94bd-4e400166933f" />
+        <entry key="ec441923-66d9-469e-88cb-9c6afe9ac86e" value="/sessions/99078b78-d5f0-4a2c-b375-f63447dfd59d" />
+      </map>
+    </option>
+    <option name="sessionTitles">
+      <map>
+        <entry key="0318b3e6-0c6e-44f7-80db-f8af7ba3a018" value="BRD differentiators and competitive edge" />
+        <entry key="9c77fac3-4754-4cb3-a32d-9a1e0e7ad665" value="Talent acquisition platform BRD" />
+        <entry key="a3c16eca-ad98-4b22-a222-09d46308091e" value="Distributed backend tech stack" />
+        <entry key="ec441923-66d9-469e-88cb-9c6afe9ac86e" value="React frontend from docs" />
+      </map>
+    </option>
+  </component>
+</project>

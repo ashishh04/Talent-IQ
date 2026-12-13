@@ -1,0 +1,30 @@
+/* Education workspace — classes prefixed edu- */
+
+.edu-heat { display: grid; grid-template-columns: 112px repeat(8, minmax(48px, 1fr)); gap: 4px; align-items: center; }
+.edu-heat .hd { font-size: 10.5px; overflow-wrap: anywhere; hyphens: auto; font-weight: 600; color: var(--muted-2); text-align: center; line-height: 1.25; padding-bottom: 4px; }
+.edu-heat .rl { font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--ink-2); }
+.edu-heat button.cell { border: 2px solid transparent; cursor: pointer; transition: transform .1s, border-color .1s; }
+.edu-heat button.cell:hover { transform: scale(1.04); }
+.edu-heat button.cell.sel { border-color: var(--ink); }
+
+.edu-drop { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 28px; text-align: center; background: var(--surface-2); transition: border-color .15s, background .15s; cursor: pointer; width: 100%; }
+.edu-drop:hover, .edu-drop.over { border-color: var(--role); background: var(--role-soft); }
+
+.edu-stepper { display: flex; gap: 6px; margin-bottom: 18px; }
+.edu-stepper .st { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted-2); }
+.edu-stepper .st i { display: block; height: 4px; border-radius: 999px; background: #e2e8f0; }
+.edu-stepper .st.on { color: var(--role); }
+.edu-stepper .st.on i, .edu-stepper .st.done i { background: var(--role); }
+.edu-stepper .st.done { color: var(--ink-2); }
+
+.edu-round { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.edu-round .n { width: 26px; height: 26px; border-radius: 50%; background: var(--role-soft); color: var(--role); font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.edu-round.done .n { background: var(--role); color: #fff; }
+
+.edu-big { font-size: 40px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.edu-cred { display: flex; gap: 14px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 60%); }
+.edu-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; }
+.edu-slot { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 74px; height: 52px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 12px; }
+.edu-slot b { font-size: 13px; color: var(--ink); }
+.edu-slot.full { background: #f1f5f9; color: var(--faint); }
+.edu-slot.full b { color: var(--faint); }
