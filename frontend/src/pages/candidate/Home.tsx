@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, CalendarClock, EyeOff, FileCheck2, Sparkles, Za
 import { AIExplain, Card, GuaranteeClock, Progress, ReleaseTag } from '../../components/ui'
 import { companyById } from '../../data/jobs'
 import { PRIYA } from '../../data/persona'
+import Logo from '../../components/Logo'
 import { useStore } from '../../store'
 import { JobRow, Section } from './shared'
 
@@ -83,6 +84,12 @@ export default function Home() {
             <div className="xs muted mt-8">62% verified. Verified skills carry more weight in employer shortlists.</div>
             <div className="mt-12"><AIExplain>Verifying SQL next raises 4 of your top 10 match scores, because each of those jobs lists SQL.</AIExplain></div>
             <button className="btn btn-soft btn-block mt-12" onClick={() => nav('passport')}><Sparkles />Open Passport</button>
+          </Card>
+
+          <Card>
+            <div className="row gap-8"><Logo size={22} product="skill" /><span className="small strong">Freelance on the side?</span></div>
+            <div className="xs muted mt-8">Your verified React and UI design skills carry over to SkillIQ, where creators nearby look for collaborators. Same account, same Passport.</div>
+            <button className="btn btn-sm btn-block mt-12" onClick={() => nav('/skilliq')}>See SkillIQ <ArrowRight /></button>
           </Card>
         </div>
       </div>

@@ -1,12 +1,12 @@
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Bell, Check, ChevronsUpDown, Globe, Menu, Search, Sparkles } from 'lucide-react'
+import { Bell, Check, ChevronsUpDown, Globe, LayoutGrid, Menu, Search, Sparkles } from 'lucide-react'
 import { Avatar, ReleaseTag } from '../components/ui'
 import { LANGUAGES, useStore } from '../store'
-import type { RoleKey } from '../data/types'
+import type { Product, RoleKey } from '../data/types'
 import Assistant from './Assistant'
-import { ROLE_ORDER, ROLES } from './roles'
-import Logo from '../components/Logo'
+import { PRODUCTS, ROLES } from './roles'
+import Logo, { PORTAL_NAME, PRODUCT_NAME } from '../components/Logo'
 
 const NOTIFS: Record<RoleKey, { t: string; s: string }[]> = {
   candidate: [
@@ -29,12 +29,24 @@ const NOTIFS: Record<RoleKey, { t: string; s: string }[]> = {
     { t: 'Round 2 results published', s: 'Orbitly drive · 38 students advanced' },
     { t: '24 credentials ready to sign', s: 'Semester 7 marksheets' },
   ],
+  creator: [
+    { t: 'Kabir Menon viewed your invitation', s: 'Composer · Monsoon Food Trail' },
+    { t: '2 new composers match a saved search', s: '“music composer near me” · weekly alert' },
+    { t: 'Zoya Siddiqui mentioned you', s: 'Monsoon Food Trail · discussion' },
+  ],
+  provider: [
+    { t: 'Ishita Rao invited you to a project', s: 'Composer · Monsoon Food Trail' },
+    { t: 'You appeared in 312 searches this month', s: 'Up 18% on November' },
+    { t: 'Buzzline Collective sent an invitation', s: 'Café chain launch reels · Composer' },
+  ],
   admin: [
-    { t: '9 jobs held for scam review', s: 'Highest risk 0.94 · fee request' },
-    { t: 'Drift alert: parser accuracy, Tamil', s: '92% → 87% this week' },
-    { t: '6 organizations past 24 h verification SLA', s: 'GSTN lookups pending' },
+    { t: '9 jobs held for scam review', s: 'Talent-IQ · highest risk 0.94 · fee request' },
+    { t: 'Removal RM-1041 is at 48 of 72 hours', s: 'SkillIQ · privacy request · listing hidden' },
+    { t: 'Video platform API at 93% of budget', s: 'SkillIQ · source pauses at 100%' },
   ],
 }
+
+const PRODUCT_HOME: Record<Product, string> = { talent: '/talent', skill: '/skilliq', platform: '/' }
 
 export default function AppShell({ role, children }: { role: RoleKey; children: ReactNode }) {
   const def = ROLES[role]
@@ -44,6 +56,7 @@ export default function AppShell({ role, children }: { role: RoleKey; children: 
   const [roleOpen, setRoleOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
+  const [appsOpen, setAppsOpen] = useState(false)
   const [assistOpen, setAssistOpen] = useState(false)
   const [sideOpen, setSideOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -51,7 +64,7 @@ export default function AppShell({ role, children }: { role: RoleKey; children: 
   useEffect(() => { setSideOpen(false); setRoleOpen(false); window.scrollTo(0, 0) }, [loc.pathname])
   useEffect(() => {
     const close = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest('[data-pop]')) { setRoleOpen(false); setLangOpen(false); setNotifOpen(false) }
+      if (!(e.target as HTMLElement).closest('[data-pop]')) { setRoleOpen(false); setLangOpen(false); setNotifOpen(false); setAppsOpen(false) }
     }
     document.addEventListener('mousedown', close)
     return () => document.removeEventListener('mousedown', close)
@@ -59,14 +72,17 @@ export default function AppShell({ role, children }: { role: RoleKey; children: 
 
   const style = { '--role': def.color, '--role-soft': def.soft, '--role-bright': def.bright } as CSSProperties
   const curLang = LANGUAGES.find(l => l.code === lang)!
+  const go = (to: string) => { setAppsOpen(false); setRoleOpen(false); nav(to) }
 
   return (
     <div className="shell" style={style}>
       <aside className={'side' + (sideOpen ? ' open' : '')}>
-        <NavLink to="/" className="brandmark" aria-label="Talent-IQ home"><Logo size={28} dark /> Talent-IQ</NavLink>
+        <NavLink to={PRODUCT_HOME[def.product]} className="brandmark" aria-label={`${PRODUCT_NAME[def.product]} home`}>
+          <Logo size={28} product={def.product} /> {PRODUCT_NAME[def.product]}
+        </NavLink>
         <div className="row" style={{ padding: '0 8px' }}>
           <span className="badge" style={{ background: 'rgba(255,255,255,.08)', color: def.bright }}>{def.label} workspace</span>
-          {def.release !== 'MVP' && <ReleaseTag r={def.release} />}
+          {def.release !== 'MVP' && def.release !== 'P1' && <ReleaseTag r={def.release} />}
         </div>
         <nav aria-label={`${def.label} navigation`}>
           {def.nav.map(item => {
@@ -85,20 +101,26 @@ export default function AppShell({ role, children }: { role: RoleKey; children: 
         <div className="side-foot" data-pop ref={menuRef} style={{ position: 'relative' }}>
           {roleOpen && (
             <div className="role-menu" role="menu">
-              <div className="head">Switch role · one account</div>
-              {ROLE_ORDER.map(k => {
-                const r = ROLES[k]
-                return (
-                  <button key={k} className={k === role ? 'on' : ''} onClick={() => { setRoleOpen(false); nav(r.base) }} role="menuitem">
-                    <Avatar name={r.persona.replace('Dr. ', '')} color={r.color} size={30} />
-                    <span className="grow">
-                      <span className="strong small" style={{ display: 'block' }}>{r.label}</span>
-                      <span className="xs muted">{r.persona} · {r.org}</span>
-                    </span>
-                    {k === role && <Check width={16} color={r.color} />}
-                  </button>
-                )
-              })}
+              <div className="head">Switch workspace · one {PORTAL_NAME} account</div>
+              {PRODUCTS.map(p => (
+                <div key={p.key}>
+                  <div className="role-group"><Logo size={14} product={p.key} />{p.name}<span>· {p.tagline}</span></div>
+                  {p.roles.map(k => {
+                    const r = ROLES[k]
+                    return (
+                      <button key={k} className={k === role ? 'on' : ''} onClick={() => go(r.base)} role="menuitem">
+                        <Avatar name={r.persona.replace('Dr. ', '')} color={r.color} size={28} />
+                        <span className="grow">
+                          <span className="strong small" style={{ display: 'block' }}>{r.label}</span>
+                          <span className="xs muted">{r.persona} · {r.org}</span>
+                        </span>
+                        {k === role && <Check width={16} color={r.color} />}
+                      </button>
+                    )
+                  })}
+                </div>
+              ))}
+              <button className="role-all" onClick={() => go('/portal')} role="menuitem"><LayoutGrid width={16} />All workspaces</button>
               <div className="xs muted" style={{ padding: '6px 10px 4px' }}>Data never crosses role contexts (BR-13).</div>
             </div>
           )}
@@ -118,12 +140,38 @@ export default function AppShell({ role, children }: { role: RoleKey; children: 
           <button className="btn btn-ghost btn-icon menu-btn" onClick={() => setSideOpen(o => !o)} aria-label="Menu"><Menu /></button>
           <div className="search input-wrap">
             <Search />
-            <input className="input" placeholder={role === 'candidate' ? 'Try “remote React jobs in Pune above 8 LPA”' : 'Search in plain words…'} aria-label="Search"
+            <input className="input" aria-label="Search"
+              placeholder={role === 'candidate' ? 'Try “remote React jobs in Pune above 8 LPA”' : role === 'creator' ? 'Try “music composer near me”' : 'Search in plain words…'}
               onKeyDown={e => {
-                if (e.key === 'Enter' && role === 'candidate') nav(`/app/candidate/jobs?q=${encodeURIComponent((e.target as HTMLInputElement).value)}`)
+                if (e.key !== 'Enter') return
+                const q = encodeURIComponent((e.target as HTMLInputElement).value)
+                if (role === 'candidate') nav(`/app/candidate/jobs?q=${q}`)
+                if (role === 'creator') nav(`/app/creator/search?q=${q}`)
               }} />
           </div>
           <div className="grow" />
+          <div data-pop style={{ position: 'relative' }}>
+            <button className="btn btn-ghost btn-icon" onClick={() => setAppsOpen(o => !o)} aria-haspopup="menu" aria-label={`${PORTAL_NAME} apps`} title={`${PORTAL_NAME} apps`}><LayoutGrid /></button>
+            {appsOpen && (
+              <div className="lang-menu apps-menu" role="menu">
+                <div className="xs muted strong" style={{ padding: '6px 10px' }}>{PORTAL_NAME.toUpperCase()} · ONE ACCOUNT, ONE SKILLS GRAPH</div>
+                <button onClick={() => go('/')}>
+                  <span className="row gap-8"><Logo size={24} product="platform" /><span><span className="small strong" style={{ display: 'block' }}>{PORTAL_NAME} home</span><span className="xs muted">Both products in one place</span></span></span>
+                </button>
+                <button onClick={() => go('/app/candidate')}>
+                  <span className="row gap-8"><Logo size={24} product="talent" /><span><span className="small strong" style={{ display: 'block' }}>Talent-IQ</span><span className="xs muted">Verified hiring</span></span></span>
+                  {def.product === 'talent' && <Check width={14} />}
+                </button>
+                <button onClick={() => go('/app/creator')}>
+                  <span className="row gap-8"><Logo size={24} product="skill" /><span><span className="small strong" style={{ display: 'block' }}>SkillIQ</span><span className="xs muted">Find collaborators nearby</span></span></span>
+                  {def.product === 'skill' && <Check width={14} />}
+                </button>
+                <button onClick={() => go('/portal')}>
+                  <span className="row gap-8"><span className="apps-all"><LayoutGrid width={14} /></span><span className="small strong">All workspaces</span></span>
+                </button>
+              </div>
+            )}
+          </div>
           <div data-pop style={{ position: 'relative' }}>
             <button className="btn btn-ghost" onClick={() => setLangOpen(o => !o)} aria-haspopup="menu" aria-label="Language">
               <Globe /><span className="small">{curLang.native}</span>

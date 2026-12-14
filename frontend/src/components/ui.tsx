@@ -15,9 +15,16 @@ export function Badge({ tone = 'neutral', children, icon, lg, title }: {
 }
 
 /** Release tag from the BRD: MVP (Aug 2027), R2 (Jan 2028), R3 (Jul 2028). */
+const RELEASE_TITLE: Record<Release, string> = {
+  MVP: 'Talent-IQ · first public launch · Aug 2027',
+  R2: 'Talent-IQ · second release · Jan 2028',
+  R3: 'Talent-IQ · third release · Jul 2028',
+  P1: 'SkillIQ Phase 1 · discover and team up',
+  P2: 'SkillIQ Phase 2 · shared space',
+  P3: 'SkillIQ Phase 3 · publish',
+}
 export function ReleaseTag({ r }: { r: Release }) {
-  const title = r === 'MVP' ? 'First public launch · Aug 2027' : r === 'R2' ? 'Second release · Jan 2028' : 'Third release · Jul 2028'
-  return <span className={`rel rel-${r}`} title={title}>{r}</span>
+  return <span className={`rel rel-${r}`} title={RELEASE_TITLE[r]}>{r}</span>
 }
 
 export function Avatar({ name, color = '#4f46e5', size = 36 }: { name: string; color?: string; size?: number }) {

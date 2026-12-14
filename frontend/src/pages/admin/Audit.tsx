@@ -1,8 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Download, KeyRound, Link2, Lock, LoaderCircle, Search, ShieldCheck, Unlock } from 'lucide-react'
-import { Badge, Callout, Card, Modal, PageHeader } from '../../components/ui'
+import { Badge, Callout, Card, Modal, PageHeader, Segmented } from '../../components/ui'
 import { useStore } from '../../store'
 import { AUDIT, AuditEvent } from './data'
+import { SKILL_AUDIT, tsValue } from './skilliqData'
+
+/** Both products write to one tamper-evident log; the product column says which one acted. */
+type Product = 'Talent-IQ' | 'SkillIQ' | 'Platform'
+type Ev = AuditEvent & { product: Product }
+const ALL: Ev[] = [
+  ...AUDIT.map(e => ({ ...e, product: 'Talent-IQ' as Product })),
+  ...SKILL_AUDIT.map(e => ({ ...e, product: 'SkillIQ' as Product })),
+].sort((a, b) => tsValue(b.ts) - tsValue(a.ts))
+const PRODUCT_TONE: Record<Product, 'brand' | 'neutral' | 'dark'> = { 'Talent-IQ': 'brand', SkillIQ: 'neutral', Platform: 'dark' }
 
 const CATS: AuditEvent['category'][] = ['Admin action', 'Consent', 'Data access', 'Config', 'AI']
 const CAT_TONE: Record<AuditEvent['category'], 'brand' | 'ok' | 'warn' | 'info' | 'neutral'> = {
@@ -26,16 +36,18 @@ export default function Audit() {
   const [why, setWhy] = useState('')
   const [elevatedUntil, setElevatedUntil] = useState<number | null>(null)
   const [now, setNow] = useState(Date.now())
-  const [events, setEvents] = useState(AUDIT)
+  const [events, setEvents] = useState<Ev[]>(ALL)
+  const [product, setProduct] = useState<'all' | Product>('all')
 
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
   useEffect(() => { if (elevatedUntil && now >= elevatedUntil) setElevatedUntil(null) }, [now, elevatedUntil])
 
-  const roles = ['All actors', ...Array.from(new Set(AUDIT.map(a => a.actorRole)))]
+  const roles = ['All actors', ...Array.from(new Set(ALL.map(a => a.actorRole)))]
   const list = useMemo(() => events.filter(e =>
+    (product === 'all' || e.product === product) &&
     (!cats.length || cats.includes(e.category)) &&
     (role === 'All actors' || e.actorRole === role) &&
-    (!q || `${e.actor} ${e.action} ${e.object}`.toLowerCase().includes(q.toLowerCase()))), [events, cats, role, q])
+    (!q || `${e.actor} ${e.action} ${e.object}`.toLowerCase().includes(q.toLowerCase()))), [events, cats, role, q, product])
 
   const verify = () => {
     setVerifying(true); setVerified(null)
@@ -51,7 +63,7 @@ export default function Audit() {
     setEvents(ev => [{
       id: 'ev-new' + Date.now(), ts: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
       actor: 'Meera Iyer', actorRole: 'Trust and Safety', action: `Elevated access granted for ${hours} h (approved by Divya Menon)`, object: scope,
-      category: 'Admin action', ip: '10.20.4.18', elevated: true,
+      category: 'Admin action', ip: '10.20.4.18', elevated: true, product: 'Platform',
       hash: '7a' + Math.random().toString(16).slice(2, 14) + 'c90e', prev: ev[0].hash,
     }, ...ev])
     setReqOpen(false); setWhy('')
@@ -61,7 +73,7 @@ export default function Audit() {
   return (
     <>
       <PageHeader eyebrow="Admin · ADM-01 · PLT-12" title="Audit log"
-        subtitle="Tamper-evident record of every admin action, consent and data access. Each entry carries the hash of the one before it."
+        subtitle="Tamper-evident record of every admin action, consent, data access, collection run and AI call across Talent-IQ and SkillIQ. Each entry carries the hash of the one before it."
         actions={<>
           <button className="btn" onClick={verify} disabled={verifying}>{verifying ? <LoaderCircle className="spin" /> : <ShieldCheck />}Verify chain</button>
           <button className="btn" onClick={() => toast('Audit extract exported (signed JSON Lines)')}><Download />Export</button>
@@ -90,6 +102,9 @@ export default function Audit() {
       {verified !== null && <div className="mb-16"><Callout tone="ok">Chain verified: {verified} of {verified} entries link to their predecessor hash; no gaps or edits since the last anchor at 00:00 IST.</Callout></div>}
 
       <div className="adm-filters">
+        <Segmented value={product} onChange={setProduct} options={[
+          { value: 'all', label: 'All products' }, { value: 'Talent-IQ', label: 'Talent-IQ' }, { value: 'SkillIQ', label: 'SkillIQ' }, { value: 'Platform', label: 'Platform' },
+        ]} />
         <div className="input-wrap" style={{ width: 280 }}>
           <Search />
           <input className="input" style={{ height: 34 }} placeholder="Search actor, action or object" value={q} onChange={e => setQ(e.target.value)} aria-label="Search audit log" />
@@ -106,11 +121,12 @@ export default function Audit() {
       <Card pad={false}>
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Time (IST)</th><th>Actor</th><th>Action</th><th>Category</th><th>IP</th><th>Hash chain</th></tr></thead>
+            <thead><tr><th>Time (IST)</th><th>Product</th><th>Actor</th><th>Action</th><th>Category</th><th>IP</th><th>Hash chain</th></tr></thead>
             <tbody>
               {list.map(e => (
                 <tr key={e.id}>
                   <td className="small nowrap num">{e.ts}</td>
+                  <td><Badge tone={PRODUCT_TONE[e.product]}>{e.product}</Badge></td>
                   <td>
                     <div className="small strong">{e.actor}</div>
                     <div className="xs muted">{e.actorRole}</div>
@@ -129,7 +145,7 @@ export default function Audit() {
                   </td>
                 </tr>
               ))}
-              {list.length === 0 && <tr><td colSpan={6} className="center muted" style={{ padding: 28 }}>No events match these filters.</td></tr>}
+              {list.length === 0 && <tr><td colSpan={7} className="center muted" style={{ padding: 28 }}>No events match these filters.</td></tr>}
             </tbody>
           </table>
         </div>

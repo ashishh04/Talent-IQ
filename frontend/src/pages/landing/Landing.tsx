@@ -7,9 +7,15 @@ import {
 } from 'lucide-react'
 import Logo from '../../components/Logo'
 import { MatchRing, ReleaseTag, Segmented, VerifyBadge } from '../../components/ui'
-import { ROLE_ORDER, ROLES } from '../../layout/roles'
-import type { RoleKey } from '../../data/types'
+import { ROLES } from '../../layout/roles'
+import type { RoleKey as AnyRole } from '../../data/types'
+import { PORTAL_NAME } from '../../components/Logo'
+import ProductBar from '../../components/ProductBar'
 import './landing.css'
+
+/** The Talent-IQ product page shows Talent-IQ roles plus the shared admin console. */
+type RoleKey = Exclude<AnyRole, 'creator' | 'provider'>
+const ROLE_ORDER: RoleKey[] = ['candidate', 'org', 'partner', 'edu', 'admin']
 
 const ROLE_ICON: Record<RoleKey, typeof UserRound> = { candidate: UserRound, org: Building2, partner: Handshake, edu: GraduationCap, admin: ShieldCheck }
 
@@ -85,10 +91,11 @@ export default function Landing() {
 
   return (
     <div className="ld">
+      <ProductBar />
       {/* ------------------------------------------------ nav */}
       <header className={'ld-nav' + (scrolled ? ' scrolled' : '')}>
         <div className="ld-wrap">
-          <Link to="/" className="ld-brand"><Logo size={30} /> Talent-IQ</Link>
+          <Link to="/talent" className="ld-brand"><Logo size={30} /> Talent-IQ</Link>
           <nav className="ld-links">
             <a href="#roles" onClick={e => { e.preventDefault(); go('roles') }}>Who it's for</a>
             <a href="#features" onClick={e => { e.preventDefault(); go('features') }}>Features</a>
@@ -490,7 +497,7 @@ export default function Landing() {
 
       <footer className="ld-foot">
         <div className="ld-wrap row between wrap gap-12">
-          <div className="row gap-8"><Logo size={22} /><span className="strong">Talent-IQ</span><span>· Product vision prototype based on BRD v1.0, 9 December 2026</span></div>
+          <div className="row gap-8"><Logo size={22} /><span className="strong">Talent-IQ</span><span>· Part of {PORTAL_NAME} · product vision prototype based on the Talent-IQ BRD v1.0</span></div>
           <div>All companies and people shown are fictional demo data.</div>
         </div>
       </footer>

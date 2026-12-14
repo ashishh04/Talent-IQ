@@ -1,5 +1,7 @@
-export type RoleKey = 'candidate' | 'org' | 'partner' | 'edu' | 'admin'
-export type Release = 'MVP' | 'R2' | 'R3'
+export type RoleKey = 'candidate' | 'org' | 'partner' | 'edu' | 'creator' | 'provider' | 'admin'
+export type Product = 'talent' | 'skill' | 'platform'
+/** Talent-IQ releases (MVP, R2, R3) and SkillIQ phases (P1 discover and team up, P2 shared space, P3 publish). */
+export type Release = 'MVP' | 'R2' | 'R3' | 'P1' | 'P2' | 'P3'
 export type VerifyLevel = 'self' | 'assessed' | 'institution' | 'employer'
 export type WorkMode = 'Remote' | 'Hybrid' | 'On-site'
 export type JobType = 'Full-time' | 'Internship' | 'Contract' | 'Part-time' | 'Apprenticeship'

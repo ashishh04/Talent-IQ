@@ -16,6 +16,10 @@
   --c-partner: #b45309;
   --c-edu: #15803d;
   --c-admin: #475569;
+  --c-creator: #db2777;
+  --c-provider: #7c3aed;
+  --skill: #db2777;
+  --skill-50: #fdf2f8;
 
   --ink: #0f172a;
   --ink-2: #1e293b;
@@ -82,7 +86,7 @@ img, svg { display: block; }
 .wrap { flex-wrap: wrap; }
 .between { justify-content: space-between; }
 .grow { flex: 1; min-width: 0; }
-.gap-4 { gap: 4px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-20 { gap: 20px; } .gap-24 { gap: 24px; }
+.gap-4 { gap: 4px; } .gap-6 { gap: 6px; } .gap-8 { gap: 8px; } .gap-10 { gap: 10px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-20 { gap: 20px; } .gap-24 { gap: 24px; }
 .mt-4 { margin-top: 4px; } .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; } .mt-24 { margin-top: 24px; }
 .mb-8 { margin-bottom: 8px; } .mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
 .muted { color: var(--muted); }
@@ -191,6 +195,9 @@ button.chip:hover { border-color: #cbd5e1; background: var(--surface-2); }
 .rel-MVP { background: #e0e7ff; color: #3730a3; }
 .rel-R2 { background: #ccfbf1; color: #0f766e; }
 .rel-R3 { background: #fef3c7; color: #92400e; }
+.rel-P1 { background: #fce7f3; color: #9d174d; }
+.rel-P2 { background: #ede9fe; color: #5b21b6; }
+.rel-P3 { background: #e0f2fe; color: #075985; }
 
 /* ---------------------------------------------------------- forms */
 .label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
@@ -389,3 +396,49 @@ button.chip:hover { border-color: #cbd5e1; background: var(--surface-2); }
   .menu-btn { display: inline-flex !important; }
 }
 .menu-btn { display: none !important; }
+
+/* ---------------------------------------------------------------- SkillIQ city map (shared) */
+.citymap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #f4f6f9; }
+.citymap svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.citymap.fill svg { height: 100%; aspect-ratio: auto; }
+.cm-legend { position: absolute; left: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 4px 10px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font-size: 11px; color: var(--muted); }
+.cm-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cm-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.cm-legend i.area { border: 1.5px dashed var(--muted-2); background: transparent; }
+.cm-attr { position: absolute; right: 8px; bottom: 6px; font-size: 9.5px; color: var(--faint); }
+.cm-pulse { transform-box: fill-box; transform-origin: center; animation: cm-pulse 2.2s ease-out infinite; }
+@keyframes cm-pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cm-pulse { animation: none; } }
+
+/* ---------------------------------------------------------------- portal: product-grouped role menu and app switcher */
+.role-menu { max-height: calc(100vh - 110px); overflow-y: auto; }
+.role-group { display: flex; align-items: center; gap: 6px; padding: 8px 10px 3px; font-size: 11px; font-weight: 700; letter-spacing: .03em; color: var(--ink-2); }
+.role-group span { font-weight: 500; color: var(--muted-2); letter-spacing: 0; }
+.role-menu .role-all { color: var(--ink-2); font-size: 13px; font-weight: 600; gap: 8px; border-top: 1px solid var(--line); border-radius: 0; margin-top: 4px; padding-top: 10px; }
+.apps-menu { width: 300px; }
+.apps-menu button { padding: 8px 10px; }
+.apps-all { width: 24px; height: 24px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--line); display: inline-grid; place-items: center; color: var(--muted); }
+
+/* ---------------------------------------------------------------- portal product bar (public pages) */
+.pbar { background: var(--navy-800); color: #cbd5e1; font-size: 12.5px; position: relative; z-index: 60; }
+.pbar-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 36px; display: flex; align-items: center; gap: 4px; }
+.pbar-link { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 8px; color: #cbd5e1; font-weight: 600; white-space: nowrap; }
+.pbar-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.pbar-link.active { background: rgba(255,255,255,.1); color: #fff; }
+.pbar-sub { font-weight: 400; color: #8391ab; }
+.pbar-sep { width: 1px; height: 16px; background: rgba(255,255,255,.14); margin: 0 6px; }
+@media (max-width: 760px) { .pbar-sub { display: none; } .pbar-in { padding: 0 10px; overflow-x: auto; } }
+.seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+/* phones: a segmented control scrolls inside its row, and content rows wrap instead of widening the page */
+.seg { min-width: 0; }
+@media (max-width: 640px) { .content .row { flex-wrap: wrap; } }
+/* narrow screens: grid items and tables never push the page sideways */
+.grid > * { min-width: 0; }
+.content div:has(> table.table) { overflow-x: auto; }
+@media (max-width: 960px) {
+  .content .grid[style*="grid-template-columns"]:not([style*="auto-fill"]):not([style*="auto-fit"]) { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 640px) {
+  .card-head { flex-wrap: wrap; }
+  .card-head > .row { flex-wrap: wrap; min-width: 0; }
+}

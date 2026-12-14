@@ -11,7 +11,7 @@
 .ld-hero { position: relative; overflow: hidden; padding: 64px 0 72px; }
 .ld-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(#eef2f6 1px, transparent 1px), linear-gradient(90deg, #eef2f6 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%); opacity: .7; }
 .ld-hero .ld-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-@media (max-width: 1000px) { .ld-hero .ld-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .ld-hero .ld-wrap { grid-template-columns: minmax(0, 1fr); } }
 .ld-pill { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--brand-50); color: var(--brand-700); font-size: 12.5px; font-weight: 600; border: 1px solid var(--brand-100); }
 .ld-pill b { background: var(--brand); color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
 .ld-h1 { font-size: 54px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; margin: 20px 0 18px; color: var(--ink); }
@@ -154,3 +154,15 @@
 .ld-eco svg { width: 100%; max-width: 840px; height: auto; margin: 0 auto; }
 .ld-eco .rb { cursor: pointer; }
 .ld-eco .rb:hover rect.box { filter: drop-shadow(0 6px 16px rgba(30,42,74,.15)); }
+
+/* phones: keep the nav to brand plus one primary action, and give content the full width */
+@media (max-width: 640px) {
+  .ld-nav .btn-ghost { display: none; }
+  .ld-nav .ld-wrap { gap: 12px; }
+  .ld-wrap { padding: 0 18px; }
+}
+@media (max-width: 640px) {
+  .ld-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ld-india { grid-template-columns: minmax(0, 1fr); }
+}
+.ld { overflow-x: clip; }

@@ -93,7 +93,7 @@ export default function Onboarding() {
   return (
     <div className="ob" style={{ '--role': '#4f46e5', '--role-soft': '#eef2ff' } as CSSProperties}>
       <header className="ob-top">
-        <Link to="/" className="row gap-8 bold"><Logo size={26} />Talent-IQ</Link>
+        <Link to="/talent" className="row gap-8 bold"><Logo size={26} />Talent-IQ</Link>
         <div className="ob-steps" aria-label={`Step ${idx + 1} of ${ORDER.length}`}>
           {ORDER.map((s, i) => <span key={s} className={i < idx ? 'done' : i === idx ? 'now' : ''} />)}
         </div>

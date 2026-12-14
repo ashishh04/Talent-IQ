@@ -6,6 +6,7 @@ import { compact, inr } from '../../data/format'
 import { useStore } from '../../store'
 import { CITIES, FAMILIES, KPIS, REVENUE, SLA_BREACHES } from './data'
 import { KpiCard } from './parts'
+import SkillSummary from './SkillSummary'
 
 type RoleFilter = 'all' | 'candidate' | 'org'
 
@@ -49,7 +50,7 @@ export default function Health() {
       <PageHeader
         eyebrow="Admin · ADM-13"
         title="Marketplace health"
-        subtitle="Month-12 targets from the BRD, refreshed daily. Drill down by role, city and industry."
+        subtitle="Talent-IQ month-12 targets from the BRD, refreshed daily, with SkillIQ's Phase 1 targets alongside. Drill down by role, city and industry."
         actions={<>
           <Badge tone="outline">Updated 13 Dec 2026, 06:00 IST</Badge>
           <button className="btn" onClick={() => toast('Health report for week ending 13 Dec exported as CSV')}><Download />Export</button>
@@ -86,6 +87,8 @@ export default function Health() {
             value={<>{k.fmt ? k.fmt(k.value) : Math.round(k.value * 10) / 10}<span style={{ fontSize: 15, fontWeight: 600, color: 'var(--muted-2)' }}>{k.unit}</span></>} />
         ))}
       </div>
+
+      <SkillSummary />
 
       <div className="grid g-main-wide mb-16">
         <Card title="Liquidity by launch city" actions={<span className="xs muted">Jobs · candidates · shortlist ≤ 48 h · ghosting</span>}>
